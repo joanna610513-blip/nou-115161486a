@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3D 馬卡龍海島書籤編輯器 v2.6.3</title>
   <style>
     :root {
@@ -126,55 +125,55 @@
   </style>
 </head>
 <body>
-  <div id="canvas-wrap"></div>
-  <div id="collision-toast">⚠️ 島嶼距離過近，已自動保持安全間距</div>
+  <div id="canvas-wrap" style="cursor: grab;"><canvas width="2560" height="1251" style="width: 1707px; height: 834px;"></canvas></div>
+  <div id="collision-toast" style="display: none;">⚠️ 島嶼距離過近，已自動保持安全間距</div>
 
   <header class="topbar">
     <div class="topbar-group">
       <span class="brand-title">🏝️ 馬卡龍海島書籤 v2.6.3</span>
-      <button id="btn-mode-visitor" type="button" class="active">訪客瀏覽模式</button>
-      <button id="btn-mode-editor" type="button">管理者編輯模式</button>
+      <button id="btn-mode-visitor" type="button" class="">訪客瀏覽模式</button>
+      <button id="btn-mode-editor" type="button" class="active">管理者編輯模式</button>
       <button id="btn-music-toggle" type="button" title="切換背景音樂與海浪聲">🎵 音樂：關</button>
-      <input id="music-volume" class="audio-vol" type="range" min="0" max="1" step="0.05" value="0.35" title="調整音量" />
+      <input id="music-volume" class="audio-vol" type="range" min="0" max="1" step="0.05" value="0.35" title="調整音量">
     </div>
 
     <div class="topbar-group" id="editor-toolbar" style="display:none;">
       <button id="btn-add-island" type="button" class="primary">＋ 新增島嶼</button>
       <button id="btn-layout-even" type="button">平均分布島嶼</button>
-      <button id="btn-snap-grid" type="button">對齊網格：開</button>
+      <button id="btn-snap-grid" type="button" class="active">對齊網格：開</button>
       <button id="btn-export-html" type="button">匯出完整網頁</button>
       <button id="btn-export-json" type="button">匯出 JSON</button>
       <label class="file-label" for="import-json-input">匯入 JSON</label>
-      <input id="import-json-input" type="file" accept=".json,application/json" style="display:none;" />
+      <input id="import-json-input" type="file" accept=".json,application/json" style="display:none;">
       <button id="btn-reset-default" type="button">重設預設</button>
     </div>
   </header>
 
-  <div id="hover-tooltip">
-    <div class="tt-title" id="tt-title"></div>
-    <div class="tt-url" id="tt-url"></div>
+  <div id="hover-tooltip" style="display: none; left: 1250.67px; top: 316px;">
+    <div class="tt-title" id="tt-title">台灣麻將</div>
+    <div class="tt-url" id="tt-url">拖曳可移動島嶼・點擊選取</div>
   </div>
 
-  <aside id="editor-panel">
+  <aside id="editor-panel" class="">
     <div class="panel-header">
       <span>島嶼編輯器</span>
       <button id="btn-delete-island" type="button" class="danger" style="padding:4px 10px;font-size:12px;">刪除島嶼</button>
     </div>
     <div class="panel-body">
-      <div class="field"><label>選擇島嶼</label><div class="island-chips" id="island-chips"></div></div>
-      <div class="field"><label for="inp-name">島嶼名稱</label><input id="inp-name" type="text" maxlength="40" /></div>
+      <div class="field"><label>選擇島嶼</label><div class="island-chips" id="island-chips"><button type="button" class="island-chip selected">2048</button><button type="button" class="island-chip">塔羅占卜</button><button type="button" class="island-chip">台灣麻將</button><button type="button" class="island-chip">五子棋</button></div></div>
+      <div class="field"><label for="inp-name">島嶼名稱</label><input id="inp-name" type="text" maxlength="40"></div>
       <div class="field">
         <label for="inp-url">遊戲路徑／網址（開新分頁）</label>
-        <input id="inp-url" type="text" placeholder="./games/game-1/" />
+        <input id="inp-url" type="text" placeholder="./games/game-1/">
         <div class="field-hint">支援同網域相對路徑（如 <code>./games/game-1/</code>）或完整 <code>https://</code> 網址。</div>
       </div>
       <div class="grid-2">
-        <div class="field"><label for="inp-x">位置 X：<span id="val-x">0</span></label><input id="inp-x" type="range" min="-36" max="36" step="0.5" /></div>
-        <div class="field"><label for="inp-z">位置 Z：<span id="val-z">0</span></label><input id="inp-z" type="range" min="-36" max="36" step="0.5" /></div>
+        <div class="field"><label for="inp-x">位置 X：<span id="val-x">-14</span></label><input id="inp-x" type="range" min="-36" max="36" step="0.5"></div>
+        <div class="field"><label for="inp-z">位置 Z：<span id="val-z">-8</span></label><input id="inp-z" type="range" min="-36" max="36" step="0.5"></div>
       </div>
       <div class="grid-2">
-        <div class="field"><label for="inp-radius">島嶼大小：<span id="val-radius">7.2</span></label><input id="inp-radius" type="range" min="4.5" max="12" step="0.2" /></div>
-        <div class="field"><label for="inp-rot">建築方向：<span id="val-rot">0°</span></label><input id="inp-rot" type="range" min="0" max="360" step="5" /></div>
+        <div class="field"><label for="inp-radius">島嶼大小：<span id="val-radius">7.3</span></label><input id="inp-radius" type="range" min="4.5" max="12" step="0.2"></div>
+        <div class="field"><label for="inp-rot">建築方向：<span id="val-rot">20°</span></label><input id="inp-rot" type="range" min="0" max="360" step="5"></div>
       </div>
       <div class="grid-2">
         <div class="field">
@@ -186,23 +185,23 @@
             <option value="pavilion">圓頂涼亭</option>
           </select>
         </div>
-        <div class="field"><label for="inp-color">建築主色</label><input id="inp-color" type="color" /></div>
+        <div class="field"><label for="inp-color">建築主色</label><input id="inp-color" type="color"></div>
       </div>
       <div class="field">
         <label>自然景觀與可愛動物點綴</label>
         <div class="check-row">
-          <label><input type="checkbox" id="chk-trees" /> 馬卡龍樹木</label>
-          <label><input type="checkbox" id="chk-rocks" /> 圓潤礁石</label>
-          <label><input type="checkbox" id="chk-cat" /> 小貓</label>
-          <label><input type="checkbox" id="chk-bird" /> 小鳥</label>
-          <label><input type="checkbox" id="chk-maltese" /> 奔跑瑪爾濟斯</label>
-          <label><input type="checkbox" id="chk-poodle" /> 奔跑紅貴賓</label>
+          <label><input type="checkbox" id="chk-trees"> 馬卡龍樹木</label>
+          <label><input type="checkbox" id="chk-rocks"> 圓潤礁石</label>
+          <label><input type="checkbox" id="chk-cat"> 小貓</label>
+          <label><input type="checkbox" id="chk-bird"> 小鳥</label>
+          <label><input type="checkbox" id="chk-maltese"> 奔跑瑪爾濟斯</label>
+          <label><input type="checkbox" id="chk-poodle"> 奔跑紅貴賓</label>
         </div>
       </div>
     </div>
   </aside>
 
-  <div class="helper-note" id="helper-note">拖曳旋轉視角・滾輪縮放・點擊島嶼開啟遊戲或連結</div>
+  <div class="helper-note" id="helper-note">編輯模式：直接拖曳島嶼移動位置・填寫 ./games/... 路徑・右側可精調</div>
 
   <script>
     const collisionToast = document.getElementById("collision-toast");
@@ -311,14 +310,7 @@
       return { start, stop, setVolume, playChime, isEnabled: () => enabled };
     })();
 
-    const INITIAL_STATE = {
-      islands: [
-        { id: "isl-1", name: "遊戲島 1", url: "./games/game-1/", x: -15, z: -9, radius: 7.2, building: "cottage", buildingColor: "#f5a99b", rotation: 20, decor: { trees: true, rocks: true, cat: true, bird: true, maltese: true, poodle: false } },
-        { id: "isl-2", name: "遊戲島 2", url: "./games/game-2/", x: 15, z: -9, radius: 7.4, building: "tower", buildingColor: "#b8a9e8", rotation: 310, decor: { trees: true, rocks: true, cat: true, bird: true, maltese: false, poodle: true } },
-        { id: "isl-3", name: "遊戲島 3", url: "./games/game-3/", x: -14, z: 12, radius: 7.3, building: "pavilion", buildingColor: "#63b7a6", rotation: 75, decor: { trees: true, rocks: true, cat: true, bird: false, maltese: true, poodle: false } },
-        { id: "isl-4", name: "遊戲島 4", url: "./games/game-4/", x: 14, z: 12, radius: 7.5, building: "lighthouse", buildingColor: "#f7d488", rotation: 165, decor: { trees: true, rocks: true, cat: false, bird: true, maltese: false, poodle: true } }
-      ]
-    };
+    const INITIAL_STATE = {"islands":[{"id":"isl-1","name":"2048","url":"./games/game-1/","x":-14,"z":-8,"radius":7.3,"building":"cottage","buildingColor":"#f5a99b","rotation":20,"decor":{"trees":true,"rocks":true,"cat":true,"bird":true,"maltese":true,"poodle":false}},{"id":"isl-2","name":"塔羅占卜","url":"./games/game-2/","x":16,"z":-8,"radius":7.5,"building":"pavilion","buildingColor":"#b8a9e8","rotation":310,"decor":{"trees":true,"rocks":true,"cat":true,"bird":true,"maltese":false,"poodle":false}},{"id":"isl-3","name":"台灣麻將","url":"./games/game-3/","x":-14,"z":12,"radius":7.3,"building":"pavilion","buildingColor":"#63b7a6","rotation":75,"decor":{"trees":true,"rocks":true,"cat":true,"bird":false,"maltese":true,"poodle":false}},{"id":"isl-4","name":"五子棋","url":"./games/game-4/","x":14,"z":12,"radius":7.1,"building":"cottage","buildingColor":"#f7d488","rotation":165,"decor":{"trees":true,"rocks":true,"cat":false,"bird":true,"maltese":false,"poodle":true}}]};
 
     const STORAGE_KEY = "macaron_island_editor_state_v2_6_3";
     function loadState() {
@@ -630,5 +622,5 @@
     function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     syncEditorUI();
   </script>
-</body>
-</html>
+
+</body></html>
